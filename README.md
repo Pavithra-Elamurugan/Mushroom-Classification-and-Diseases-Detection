@@ -1,90 +1,93 @@
 🍄 Smart Mushroom Cultivation Analytics Framework
 
-An AI-powered mobile application that helps optimize mushroom farming using environmental monitoring, image-based disease detection, type classification, and growth prediction.
+A comprehensive AI-powered decision-support system designed to enhance mushroom cultivation through intelligent monitoring, predictive analytics, and image-based classification. This system empowers small and medium-scale farmers by providing data-driven insights, reducing crop losses, and improving yield quality.
 
-🚀 Overview
+🚀 Project Overview
 
-Mushroom cultivation requires precise control of environmental conditions. This project provides a smart decision-support system that allows users to:
+Mushroom cultivation is highly sensitive to environmental conditions such as temperature, humidity, and CO₂ levels. Even slight deviations can significantly impact growth, leading to contamination or reduced productivity.
 
-Monitor environmental conditions (Temperature, Humidity, CO₂)
-Detect diseases from images
-Classify mushroom types
-Predict growth stages and yield
-Get actionable recommendations
-🎯 Features
-🌡️ Environmental Monitoring
-Analyze temperature, humidity, and CO₂ values with real-time feedback and graph visualization.
-🍄 Mushroom Type Classification
-Identify mushroom varieties using a TFLite deep learning model.
-🦠 Disease Detection
-Detect diseases like Black Mold and Green Mold using a CNN model.
-🐛 Pest Detection
-Identify pests and get treatment suggestions.
-📈 Growth Prediction
-Predict growth stage, harvest window, and expected yield dynamically.
-🏗️ System Architecture
-User (Mobile App)
-        ↓
-React Native (Expo)
-        ↓
-FastAPI Backend
-        ↓
-ML Models (CNN + TFLite)
-        ↓
-PostgreSQL Database
-🛠️ Tech Stack
-📱 Frontend
-React Native (Expo)
-React Navigation
-Expo Image Picker
-SVG Charts
-⚙️ Backend
-FastAPI (Python)
-PostgreSQL
-Pydantic
-🤖 Machine Learning
-TensorFlow / Keras (Disease Detection)
-TFLite MobileNetV2 (Type Classification)
-📊 Datasets
-Environmental Data
-Temperature (°C), Humidity (%RH), CO₂ (ppm) — user input
-Disease Dataset (Images)
-Healthy, Black Mold, Green Mold
-Type Dataset (Images)
-Abalone, Button, Milky, Oyster, Paddy Straw
-📁 Project Structure
-project/
-│
-├── backend/
-│   ├── main.py
-│   ├── models/
-│   └── app/
-│
-├── MobileAppExpo/
-│   ├── App.js
-│   └── src/screens/
-│
-└── docs/
-    └── README.md
-⚙️ Installation
-Backend
-cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload
-Frontend
-cd MobileAppExpo
-npm install
-npx expo start
-📸 Usage
-Enter environmental values
-Upload mushroom image
-View predictions and insights
-Monitor growth and recommendations
-🔮 Future Improvements
-IoT sensor integration
-Cloud deployment
-Advanced ML models
-Multi-language support
-📌 Conclusion
+This project introduces a smart, software-driven solution that integrates:
 
-This project demonstrates how AI + mobile technology can modernize agriculture by providing intelligent insights, improving yield, and reducing losses in mushroom cultivation.
+Real-time environmental analysis (manual input-based)
+AI-powered disease detection
+Mushroom type classification
+Growth prediction and yield estimation
+Pest identification and recommendations
+
+The system eliminates dependency on traditional manual monitoring and provides automated insights and recommendations through an intuitive mobile interface.
+
+🎯 Objectives
+Improve mushroom yield and quality using intelligent predictions
+Detect diseases early using image-based AI models
+Assist farmers in identifying mushroom types accurately
+Provide actionable recommendations based on environmental conditions
+Enable easy-to-use mobile-based monitoring without IoT dependency
+🧠 Core Modules
+🌡️ 1. Environmental Monitoring
+
+This module analyzes user-entered environmental parameters such as temperature, humidity, and CO₂ levels. It compares them against optimal cultivation ranges and provides:
+
+Real-time feedback
+Deviation alerts
+Recommendations for corrective actions
+Historical trend visualization through graphs
+🍄 2. Mushroom Type Classification
+
+An image-based deep learning model (MobileNetV2 - TFLite) is used to classify mushroom varieties:
+
+Classes: Abalone, Button, Milky, Oyster, Paddy Straw
+Outputs top predictions with confidence scores
+Includes validation to avoid “unknown” predictions
+🦠 3. Disease Detection
+
+This module uses a CNN-based model (TensorFlow/Keras) to detect diseases:
+
+Classes: Healthy, Black Mold, Green Mold
+Performs image preprocessing and classification
+Provides confidence score and treatment suggestions
+Includes thresholding to reject unclear images
+🐛 4. Pest Detection
+
+A lightweight module that identifies common agricultural pests:
+
+Uses rule-based or simulated detection logic
+Provides organic and preventive solutions
+Can be extended with AI models in future
+📈 5. Growth Prediction
+
+A rule-based prediction engine that estimates:
+
+Current growth stage (Spawn Run → Harvest)
+Expected yield based on mushroom type
+Predicted harvest window
+Stage-wise progress visualization
+
+The module dynamically updates predictions based on:
+
+Day count
+Environmental inputs
+Mushroom type
+📊 Data Handling
+
+The system uses two major data types:
+
+1. Environmental Dataset
+Temperature (°C)
+Humidity (%RH)
+CO₂ Level (ppm)
+Source: User input
+
+Used for:
+
+Growth prediction
+Recommendations
+Graph visualization
+2. Image-Based Dataset
+Disease Dataset: Healthy, Black Mold, Green Mold
+Type Dataset: 5 mushroom varieties
+Format: JPG/PNG
+
+Used for:
+
+CNN model training (Disease detection)
+TFLite model inference (Type classification)
